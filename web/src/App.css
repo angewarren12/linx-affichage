@@ -1,0 +1,889 @@
+/* ============================================================
+   LMDG - Écran d'Affichage Gare Maritime Premium
+   Design System: Airport Terminal Dark Mode + Immersive FX
+   ============================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --bg-dark: #040810;
+  --bg-panel: rgba(8, 18, 38, 0.75);
+  --bg-row-even: rgba(12, 24, 50, 0.4);
+  --bg-row-odd: rgba(8, 16, 36, 0.3);
+  --border-glow: rgba(0, 91, 170, 0.35);
+  --lmdg-blue: #005baa;
+  --lmdg-neon: #00c3ff;
+  --text-primary: #ffffff;
+  --text-secondary: #7b8da6;
+  --status-boarding: #00f5d4;
+  --status-delayed: #fee440;
+  --status-cancelled: #ff0054;
+  --status-departed: #6b7a8d;
+  --status-confirmed: #00bbf9;
+  --gold: #ffd700;
+}
+
+/* ---- Global Reset ---- */
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  max-width: 100% !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND – Floating particles + radial glow
+   ============================================================ */
+.app-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 91, 170, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 100%, rgba(0, 195, 255, 0.07) 0%, transparent 50%),
+    var(--bg-dark);
+  padding: 12px 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Animated ambient particles */
+.particles-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--lmdg-neon);
+  opacity: 0;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* Scan line overlay for CRT monitor effect */
+.scanline-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* ============================================================
+   HEADER – Corporate LMDG
+   ============================================================ */
+.display-header {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  background: var(--bg-panel);
+  border: 1px solid rgba(0, 195, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 28px;
+  margin-bottom: 12px;
+  box-shadow:
+    0 6px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(0, 91, 170, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lmdg-badge-logo {
+  background: linear-gradient(135deg, var(--lmdg-blue) 0%, #003060 100%);
+  color: white;
+  font-weight: 900;
+  font-size: 30px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  letter-spacing: 3px;
+  box-shadow:
+    0 0 20px rgba(0, 91, 170, 0.6),
+    0 0 40px rgba(0, 91, 170, 0.2);
+  border: 1px solid rgba(0, 195, 255, 0.35);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  animation: badge-breathe 3s ease-in-out infinite;
+}
+
+@keyframes badge-breathe {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 91, 170, 0.6), 0 0 40px rgba(0, 91, 170, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(0, 91, 170, 0.8), 0 0 60px rgba(0, 195, 255, 0.3); }
+}
+
+.logo-text-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text-title h1 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.logo-text-title span {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-top: 2px;
+}
+
+/* Title Center */
+.title-section {
+  text-align: center;
+}
+
+.terminal-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-shadow:
+    0 0 10px rgba(0, 195, 255, 0.3),
+    0 0 30px rgba(0, 91, 170, 0.2);
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  animation: title-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes title-glow {
+  from { text-shadow: 0 0 10px rgba(0, 195, 255, 0.3), 0 0 30px rgba(0, 91, 170, 0.2); }
+  to { text-shadow: 0 0 20px rgba(0, 195, 255, 0.5), 0 0 50px rgba(0, 91, 170, 0.4), 0 0 80px rgba(0, 195, 255, 0.1); }
+}
+
+.terminal-subtitle {
+  font-size: 13px;
+  color: var(--lmdg-neon);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+/* Info Section */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.flag-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-trigger {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+}
+
+.settings-trigger:hover {
+  background: var(--lmdg-blue);
+  color: white;
+  border-color: var(--lmdg-neon);
+  box-shadow: 0 0 15px rgba(0, 195, 255, 0.4);
+}
+
+/* Senegal Flag */
+.senegal-flag-mini {
+  width: 34px;
+  height: 22px;
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.flag-stripe { flex: 1; height: 100%; }
+.flag-green { background-color: #00853f; }
+.flag-yellow {
+  background-color: #fdef11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flag-red { background-color: #e1001a; }
+.flag-star { color: #00853f; font-size: 9px; line-height: 1; }
+
+/* Digital Clock */
+.digital-clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.clock-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--lmdg-neon);
+  text-shadow:
+    0 0 12px rgba(0, 195, 255, 0.5),
+    0 0 30px rgba(0, 195, 255, 0.2);
+  line-height: 1;
+  animation: clock-pulse 1s ease-in-out infinite;
+}
+
+@keyframes clock-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+.clock-separator-blink {
+  animation: blink-colon 1s step-end infinite;
+}
+
+@keyframes blink-colon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.clock-date {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   SETTINGS PANEL – Floating overlay
+   ============================================================ */
+.settings-panel {
+  position: fixed;
+  top: 95px;
+  right: 18px;
+  background: rgba(6, 12, 24, 0.97);
+  border: 1px solid rgba(0, 195, 255, 0.3);
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 91, 170, 0.2);
+  border-radius: 10px;
+  padding: 22px;
+  z-index: 1000;
+  width: 290px;
+  backdrop-filter: blur(12px);
+  animation: panel-slide-in 0.3s ease-out;
+}
+
+@keyframes panel-slide-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.settings-panel h3 {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--lmdg-neon);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.setting-group {
+  margin-bottom: 16px;
+}
+
+.setting-group label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.setting-group select {
+  width: 100%;
+  background: #0c1a30;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 5px;
+  outline: none;
+  font-size: 12px;
+  transition: border-color 0.2s;
+}
+
+.setting-group select:focus {
+  border-color: var(--lmdg-neon);
+  box-shadow: 0 0 8px rgba(0, 195, 255, 0.2);
+}
+
+.sync-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 12px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #2ec4b6;
+  border-radius: 50%;
+  animation: pulse-dot 1.5s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.5); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(46, 196, 182, 0); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
+}
+
+/* ============================================================
+   DISPLAY BODY – Board Columns
+   ============================================================ */
+.display-body {
+  position: relative;
+  z-index: 10;
+  flex-grow: 1;
+  display: flex;
+  gap: 14px;
+  overflow: hidden;
+  height: calc(100vh - 185px);
+}
+
+.board-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border: 1px solid rgba(0, 195, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.board-column-header {
+  background: linear-gradient(180deg, rgba(12, 28, 55, 0.9) 0%, rgba(6, 16, 32, 0.95) 100%);
+  padding: 14px 24px;
+  border-bottom: 2px solid var(--lmdg-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.board-column-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.board-badge {
+  font-size: 10px;
+  background: rgba(0, 195, 255, 0.12);
+  color: var(--lmdg-neon);
+  border: 1px solid rgba(0, 195, 255, 0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   AIRPORT TABLE – XXL readable from far away
+   ============================================================ */
+.airport-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.airport-table th {
+  background: rgba(6, 14, 28, 0.9);
+  padding: 16px 24px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(0, 195, 255, 0.1);
+  font-weight: 700;
+}
+
+.table-row-container {
+  flex-grow: 1;
+  overflow-y: hidden;
+  position: relative;
+}
+
+.table-scrollable {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   AIRPORT ROWS – BIG, BOLD, ANIMATED
+   ============================================================ */
+.airport-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.4s ease;
+  height: 68px;
+  animation: row-slide-in 0.5s ease-out both;
+}
+
+.airport-row:nth-child(even) {
+  background: var(--bg-row-even);
+}
+
+.airport-row:nth-child(odd) {
+  background: var(--bg-row-odd);
+}
+
+.airport-row:hover {
+  background: rgba(0, 91, 170, 0.08) !important;
+  transform: scale(1.005);
+}
+
+/* Staggered entrance animation */
+.airport-row:nth-child(1) { animation-delay: 0.05s; }
+.airport-row:nth-child(2) { animation-delay: 0.1s; }
+.airport-row:nth-child(3) { animation-delay: 0.15s; }
+.airport-row:nth-child(4) { animation-delay: 0.2s; }
+.airport-row:nth-child(5) { animation-delay: 0.25s; }
+.airport-row:nth-child(6) { animation-delay: 0.3s; }
+.airport-row:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes row-slide-in {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.airport-row td {
+  padding: 12px 24px;
+  font-size: 19px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Column Specific – EXTRA LARGE for visibility */
+.col-time {
+  font-family: 'Orbitron', monospace;
+  font-weight: 800 !important;
+  color: var(--gold);
+  width: 100px;
+  font-size: 24px !important;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+}
+
+.col-destination {
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  width: 35%;
+  font-size: 22px !important;
+}
+
+.col-ship {
+  color: #c0ddf0;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 18px !important;
+}
+
+.col-seats {
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  color: var(--status-confirmed);
+  font-size: 20px !important;
+  text-shadow: 0 0 6px rgba(0, 187, 249, 0.2);
+}
+
+.col-status {
+  text-align: right;
+  width: 180px;
+}
+
+/* ============================================================
+   STATUS PILLS – Glowing neon badges
+   ============================================================ */
+.status-pill {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  min-width: 130px;
+  box-sizing: border-box;
+}
+
+/* BOARDING - dramatic pulsing green */
+.status-boarding {
+  background: rgba(0, 245, 212, 0.1);
+  color: var(--status-boarding);
+  border: 1px solid rgba(0, 245, 212, 0.5);
+  animation: neon-boarding 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neon-boarding {
+  from {
+    box-shadow: 0 0 5px rgba(0, 245, 212, 0.3), 0 0 15px rgba(0, 245, 212, 0.1);
+    text-shadow: 0 0 5px rgba(0, 245, 212, 0.3);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(0, 245, 212, 0.6), 0 0 40px rgba(0, 245, 212, 0.3), 0 0 60px rgba(0, 245, 212, 0.1);
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.6), 0 0 20px rgba(0, 245, 212, 0.3);
+  }
+}
+
+/* DEPARTED - faded out */
+.status-departed {
+  background: rgba(107, 122, 141, 0.08);
+  color: var(--status-departed);
+  border: 1px solid rgba(107, 122, 141, 0.25);
+  opacity: 0.55;
+}
+
+/* DELAYED - orange warning pulse */
+.status-delayed {
+  background: rgba(254, 228, 64, 0.08);
+  color: var(--status-delayed);
+  border: 1px solid rgba(254, 228, 64, 0.5);
+  animation: neon-delayed 2s ease-in-out infinite alternate;
+}
+
+@keyframes neon-delayed {
+  from { box-shadow: 0 0 5px rgba(254, 228, 64, 0.2); text-shadow: none; }
+  to { box-shadow: 0 0 15px rgba(254, 228, 64, 0.5), 0 0 30px rgba(254, 228, 64, 0.15); text-shadow: 0 0 8px rgba(254, 228, 64, 0.4); }
+}
+
+/* CANCELLED - red alert */
+.status-cancelled {
+  background: rgba(255, 0, 84, 0.1);
+  color: var(--status-cancelled);
+  border: 1px solid rgba(255, 0, 84, 0.5);
+  animation: neon-cancelled 1s ease-in-out infinite alternate;
+}
+
+@keyframes neon-cancelled {
+  from { box-shadow: 0 0 5px rgba(255, 0, 84, 0.2); }
+  to { box-shadow: 0 0 15px rgba(255, 0, 84, 0.5), 0 0 30px rgba(255, 0, 84, 0.15); text-shadow: 0 0 8px rgba(255, 0, 84, 0.4); }
+}
+
+/* CONFIRMED - calm blue */
+.status-confirmed {
+  background: rgba(0, 187, 249, 0.08);
+  color: var(--status-confirmed);
+  border: 1px solid rgba(0, 187, 249, 0.4);
+  box-shadow: 0 0 8px rgba(0, 187, 249, 0.1);
+}
+
+/* Default */
+.status-default {
+  background: rgba(0, 187, 249, 0.08);
+  color: var(--status-confirmed);
+  border: 1px solid rgba(0, 187, 249, 0.4);
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.no-trips-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  padding: 40px;
+  text-align: center;
+}
+
+.no-trips-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  opacity: 0.4;
+  animation: anchor-bob 3s ease-in-out infinite;
+}
+
+@keyframes anchor-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.no-trips-text {
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   ERROR BAR
+   ============================================================ */
+.error-bar {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 0, 84, 0.15);
+  border: 1px solid rgba(255, 0, 84, 0.4);
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  animation: error-flash 2s ease-in-out infinite;
+}
+
+@keyframes error-flash {
+  0%, 100% { border-color: rgba(255, 0, 84, 0.4); }
+  50% { border-color: rgba(255, 0, 84, 0.8); box-shadow: 0 0 20px rgba(255, 0, 84, 0.15); }
+}
+
+/* ============================================================
+   LOADING STATE
+   ============================================================ */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 195, 255, 0.15);
+  border-top-color: var(--lmdg-neon);
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ============================================================
+   FOOTER TICKER – Marquee
+   ============================================================ */
+.display-footer {
+  position: relative;
+  z-index: 10;
+  background: var(--bg-panel);
+  border: 1px solid rgba(0, 195, 255, 0.1);
+  border-radius: 8px;
+  height: 44px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.ticker-label {
+  background: linear-gradient(135deg, var(--lmdg-blue), #003a6e);
+  color: white;
+  font-weight: 800;
+  font-size: 11px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  box-shadow: 5px 0 20px rgba(0,0,0,0.6);
+  z-index: 10;
+  border-right: 1px solid var(--lmdg-neon);
+}
+
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ticker-move {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  padding-left: 100%;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 40px;
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.ticker-item-highlight {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* ============================================================
+   BOARDING ANNOUNCEMENT – Full-screen overlay
+   ============================================================ */
+.boarding-announcement {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(15px);
+  animation: announcement-in 0.5s ease-out;
+}
+
+@keyframes announcement-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.announcement-card {
+  text-align: center;
+  padding: 50px 80px;
+  background: linear-gradient(135deg, rgba(0, 91, 170, 0.3), rgba(0, 50, 100, 0.5));
+  border: 2px solid var(--status-boarding);
+  border-radius: 20px;
+  box-shadow:
+    0 0 40px rgba(0, 245, 212, 0.3),
+    0 0 80px rgba(0, 245, 212, 0.1),
+    inset 0 0 40px rgba(0, 245, 212, 0.05);
+  animation: announcement-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes announcement-glow {
+  from { box-shadow: 0 0 40px rgba(0, 245, 212, 0.3), 0 0 80px rgba(0, 245, 212, 0.1); }
+  to { box-shadow: 0 0 60px rgba(0, 245, 212, 0.5), 0 0 120px rgba(0, 245, 212, 0.2); }
+}
+
+.announcement-icon {
+  font-size: 72px;
+  margin-bottom: 20px;
+  animation: anchor-bob 2s ease-in-out infinite;
+}
+
+.announcement-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--status-boarding);
+  text-shadow: 0 0 20px rgba(0, 245, 212, 0.5);
+  margin-bottom: 12px;
+}
+
+.announcement-route {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.announcement-time {
+  font-family: 'Orbitron', monospace;
+  font-size: 28px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  .terminal-title { font-size: 24px; letter-spacing: 3px; }
+  .clock-time { font-size: 30px; }
+  .lmdg-badge-logo { font-size: 22px; padding: 8px 14px; }
+  .airport-row td { font-size: 16px; }
+  .col-time { font-size: 20px !important; }
+  .col-destination { font-size: 18px !important; }
+}
